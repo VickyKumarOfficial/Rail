@@ -37,7 +37,6 @@ function Writing() {
   return <section id="writing" className="writing-section">
     <div className="frame writing-grid">
       <div className="writing-copy">
-        <div className="section-kicker"><span/>From the lab</div>
         <h2>Which checks belong<br/>at merge?</h2>
         <p>Check the date the importer receives, even at midnight on New Year’s Eve.</p>
       </div>
@@ -49,13 +48,12 @@ function Writing() {
 function Company() {
   return <section id="company" className="section frame company-grid">
     <div>
-      <div className="section-kicker"><span/>Company</div>
       <h2>Inside Rail Labs.</h2>
       <p className="company-summary">Our San Francisco team builds checks for AI-written code.</p>
     </div>
     <div className="founders">
-      <div className="founder"><span>Co-founder & CEO</span><h3>Edward Ahn</h3><p>Previously researched AI agents at Apple and reinforcement learning at Carnegie Mellon.</p></div>
-      <div className="founder"><span>Co-founder & CTO</span><h3>Zhengming Wang</h3><p>Built developer tools at Retool and helped scale Character.AI.</p></div>
+      <div className="founder"><h3>Edward Ahn</h3><span>Co-founder & CEO</span><p>Previously researched AI agents at Apple and reinforcement learning at Carnegie Mellon.</p></div>
+      <div className="founder"><h3>Zhengming Wang</h3><span>Co-founder & CTO</span><p>Built developer tools at Retool and helped scale Character.AI.</p></div>
     </div>
   </section>
 }

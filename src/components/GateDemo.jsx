@@ -5,7 +5,6 @@ export default function GateDemo() {
   return <section className="demo-section" id="verifier" aria-labelledby="demo-heading">
     <div className="frame demo-layout">
       <div className="demo-intro">
-        <div className="section-kicker"><span/>Working example</div>
         <h2 id="demo-heading">Inside the<br/>date check.</h2>
         <p>Both versions format the same dates. The second falls on January 1 in UTC.</p>
       </div>

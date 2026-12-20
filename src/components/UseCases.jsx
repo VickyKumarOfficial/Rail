@@ -4,7 +4,7 @@ export default function UseCases() {
       <h2 id="use-cases-heading">Checks for payments and privacy.</h2>
       <div className="case-pair">
         <figure className="case-example">
-          <figcaption><span>Billing example</span><h3>Charge once, even on retry.</h3></figcaption>
+          <figcaption><h3>Charge once, even on retry.</h3></figcaption>
           <div className="case-sample billing-sample">
             <dl className="receipt">
               <div><dt>Payment attempts</dt><dd>2</dd></div>
@@ -13,7 +13,7 @@ export default function UseCases() {
           </div>
         </figure>
         <figure className="case-example">
-          <figcaption><span>Privacy example</span><h3>Keep email addresses out of logs.</h3></figcaption>
+          <figcaption><h3>Keep email addresses out of logs.</h3></figcaption>
           <div className="case-sample privacy-sample">
             <dl className="log-excerpt">
               <div><dt>Form input</dt><dd><code>alex@example.com</code></dd></div>

@@ -13,14 +13,13 @@ const stages = [
 export default function System() {
   return <section id="system" className="section frame system-section" aria-labelledby="system-heading">
     <div className="system-intro">
-      <div className="section-kicker"><span/>The system</div>
       <h2 id="system-heading">From one review to a reusable check.</h2>
     </div>
     <ol className="system-steps">
       {stages.map(({ name, icon: Icon, action, example }) =>
         <li key={name}>
           <span className="step-mark" aria-hidden="true"><Icon size={18} strokeWidth={1.7}/></span>
-          <div><span className="step-name">{name}</span><h3>{action}</h3><p>{example}</p></div>
+          <div><h3>{action}</h3><p>{example}</p></div>
         </li>
       )}
     </ol>

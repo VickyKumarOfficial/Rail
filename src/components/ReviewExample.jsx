@@ -1,10 +1,9 @@
-import { Check, GitPullRequest, MessageSquareText, X } from 'lucide-react'
+import { Check, GitPullRequest, X } from 'lucide-react'
 import { checkedRevisions } from '../gate.js'
 
 export default function ReviewExample() {
   return <figure className="review-scene" aria-labelledby="review-rule">
     <figcaption className="review-comment">
-      <span><MessageSquareText size={18} aria-hidden="true"/>Example review comment</span>
       <blockquote id="review-rule">“Write invoice dates as <span className="whitespace-nowrap">year-month-day.”</span></blockquote>
     </figcaption>
     <div className="review-connector" aria-hidden="true"/>

@@ -23,7 +23,7 @@ npm run preview
 
 ## Developer handoff
 
-The lead owns the design and release. The artwork teammate created the two invoice proofs. A separate verifier tests the built site. This iteration adds two sections to the shortened page. The first task was to choose examples beyond invoice dates. Visitors can read the payment retry, log redaction and human review examples by scrolling. Enquiry services are deferred by request. The shared rules are in [AGENTS.md](AGENTS.md).
+The lead owns the design and release. The artwork teammate created the two invoice proofs. A separate verifier tests the built site. This iteration removes the small captions above section and example headings. The first task was to distinguish those captions from necessary values and roles. Visitors can read the payment retry, log redaction and human review examples by scrolling. Enquiry services are deferred by request. The shared rules are in [AGENTS.md](AGENTS.md).
 
 | Location | Purpose |
 | --- | --- |
@@ -57,7 +57,7 @@ Both self-hosted typefaces loaded. The hero showed the rule and both merge verdi
 
 The independent verifier checked the corrected Fieldguide wording and layout at five widths. With both new sections in place, the lead verified the scroll-only path at ten widths and fresh visits to `/#use-cases`, `/#human-review` and `/#results` on desktop and phone. Initial fragment navigation runs after React mounts the sections.
 
-Independent desktop and phone checks passed for the two new sections, header and footer navigation, and all three direct links.
+Independent desktop and phone checks passed for the two new sections, header and footer navigation, and all three direct links. The subsequent heading cleanup removes redundant captions from the hero, system stages, use cases, date check, field note and company section. Founder roles follow the names.
 
 Independent Chromium checks covered 14 widths from 280 to 1920 px. The review comment and both verdicts fit the first view at 390×844 and 1440×900. At 280×653 the final verdict took a short scroll. Keyboard navigation, mobile focus return and section links passed. Axe found zero automated violations across ten page and menu states.
 
