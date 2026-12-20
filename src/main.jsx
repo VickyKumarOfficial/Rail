@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource-variable/dm-sans/index.css'
-import '@fontsource-variable/public-sans/index.css'
+import '@fontsource-variable/instrument-sans/index.css'
+import '@fontsource/instrument-serif/latin-400.css'
 import './styles.css'
 import App from './App.jsx'
 

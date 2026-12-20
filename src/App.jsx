@@ -1,32 +1,20 @@
-import { ArrowDown, ArrowUp, ArrowUpRight } from 'lucide-react'
+import { ArrowUp, ArrowUpRight } from 'lucide-react'
 import Header, { Brand } from './components/Header.jsx'
 import System from './components/System.jsx'
 import GateDemo from './components/GateDemo.jsx'
 import ExportProof from './components/ExportProof.jsx'
+import ReviewExample from './components/ReviewExample.jsx'
 import { links, sections } from './links.js'
-import envoy from './assets/envoy.svg'
 import fieldguide from './assets/fieldguide.svg'
-import airflow from './assets/airflow.webp'
 
 function Hero() {
-  return <>
-    <section className="hero" aria-labelledby="hero-title">
-      <div className="frame hero-frame">
-        <div className="hero-copy">
-          <h1 id="hero-title">Check AI code<br/>before it ships.</h1>
-          <p>Rail Labs turns your team’s code reviews into automatic tests. If AI writes a change that breaks a rule, the test stops it before it reaches your codebase.</p>
-        </div>
-        <ExportProof/>
-      </div>
-    </section>
-    <section className="customer-strip" aria-label="Production customers">
-      <div className="frame strip-row">
-        <p>In production at</p>
-        <div className="customer-marks"><img src={envoy} alt="Envoy" /><img src={fieldguide} alt="Fieldguide" /></div>
-        <a className="strip-link" href="#results">Customer results <ArrowDown size={14}/></a>
-      </div>
-    </section>
-  </>
+  return <section className="hero frame" aria-labelledby="hero-title">
+    <div className="hero-intro">
+      <h1 id="hero-title">Hold AI code to<br/>your standards.</h1>
+      <p>Rail Labs turns code review comments into tests. When AI repeats a mistake, the test blocks the change.</p>
+    </div>
+    <ReviewExample/>
+  </section>
 }
 
 function Results() {
@@ -45,13 +33,13 @@ function Results() {
 function Writing() {
   return <section id="writing" className="writing-section">
     <div className="frame writing-grid">
-      <div className="essay-art" aria-hidden="true"><img src={airflow} alt="" loading="lazy"/></div>
       <div className="writing-copy">
         <div className="section-kicker"><span/>From the lab</div>
         <h2>Which checks belong<br/>at merge?</h2>
         <p>Check a promise your software makes. An invoice importer needs the same date format every time, whichever method the AI uses to produce it.</p>
         <p>Test an awkward case, such as midnight on New Year’s Eve. If the team wants to change the format itself, that decision goes back to a person.</p>
       </div>
+      <ExportProof/>
     </div>
   </section>
 }
