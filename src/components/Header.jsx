@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { Play, Menu, X } from 'lucide-react'
 import { sections } from '../links.js'
-import mark from '../assets/plover.svg'
+import mark from '../assets/mark.svg'
 
 export function Brand() {
-  return <a className="brand" href="#top" aria-label="Plover Labs home"><img src={mark} alt="" />Plover Labs</a>
+  return <a className="brand" href="#top" aria-label="Rail Labs home"><img src={mark} alt="" />Rail Labs</a>
 }
 
-export default function Header({ onContact }) {
+export default function Header() {
   const [open, setOpen] = useState(false)
   const toggle = useRef(null)
   const header = useRef(null)
@@ -44,7 +44,7 @@ export default function Header({ onContact }) {
         {sections.map(([label, href]) => <a href={href} key={href}>{label}</a>)}
       </nav>
       <div className="flex items-center gap-3">
-        <button className="button nav-contact" onClick={onContact}>Talk to us <ArrowUpRight size={16} /></button>
+        <a className="button nav-demo" href="#verifier" onClick={() => setOpen(false)}>Try demo <Play size={13} fill="currentColor" /></a>
         <button className="menu-toggle" ref={toggle} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}
           aria-controls="mobile-nav" onClick={() => setOpen(!open)}>
           {open ? <X /> : <Menu />}

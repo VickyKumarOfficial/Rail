@@ -9,7 +9,7 @@ Every teammate reads this file before starting. The user sets priorities, approv
 - Keep all contributors within the approved scope. Explain the benefit of additional work and get approval before expanding the assignment.
 - Use read-only inspection for questions, reviews, and audits. Creating, editing, moving, deleting, regenerating, or overwriting files requires authorization covering that action.
 - Challenge weak assumptions. Explain the tradeoff and leave the decision to the user.
-- The user authorized a one-pass React and Tailwind build for Plover Labs, including iteration and verification. The user's corrected Plover Labs profile is the company source.
+- The user authorized a one-pass React and Tailwind build under the Rail Labs identity, including iteration and verification. Keep former branding and affiliation links out of the deliverable. Enquiry services are deferred.
 
 ## Iteration workflow
 

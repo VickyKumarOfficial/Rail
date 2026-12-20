@@ -1,8 +1,8 @@
-# Plover Labs
+# Rail Labs
 
-An independent frontend concept for Plover Labs. Enterprise engineering teams can explore how code reviews become merge checks, try a sample pull request, read the Fieldguide result, and contact Plover through its published email address.
+A responsive React and Tailwind frontend for Rail Labs. Engineering teams can explore how code reviews become merge checks, run both revisions of a sample pull request, and read a field note on selecting checks.
 
-[Private HTTPS preview](https://plover-labs-flight-preview.smrutiparhi81.chatgpt.site)
+[Private HTTPS preview](https://rail-labs.smrutiparhi81.chatgpt.site)
 
 ## Run locally
 
@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite. To check the sample verifier and serve the production bundle, run these commands.
+Open the URL printed by Vite. To test the verifier and serve the production build, run these commands.
 
 ```sh
 npm test
@@ -21,53 +21,46 @@ npm run build
 npm run preview
 ```
 
-## Scope and handoff
+## Developer handoff
 
-The first task was to verify the company, audience, product claims, and contact route against Plover's public records. Sarvam's product demonstrations and Niera's direct navigation informed the layout. The build covers the public frontend, a browser-only example, independent review, and hosted project previews.
-
-The expected benefit is that a visitor can understand what Plover checks and see the outcome before contacting the team. Verify this by following the visitor path below. No conversion or revenue uplift has been measured.
-
-The lead owns implementation and release. The Flight artwork session produced both responsive hero compositions. The Independent frontend QA session reviews the rendered site and reports issues to the lead. The shared working rules are in [AGENTS.md](AGENTS.md).
-
-## Where things live
+The lead owns the frontend, integration, and release. Separate visible teammates own brand artwork and independent verification. The first task was to check the product's engineering workflow and public case study. The main visitor task is to distinguish a change the gate blocks from one it clears. The browser example makes that distinction measurable with two fixed test inputs. Enquiry services are deferred by request. The shared rules are in [AGENTS.md](AGENTS.md).
 
 | Location | Purpose |
 | --- | --- |
-| `src/App.jsx` | Page, customer evidence, founder profiles, and contact triggers |
-| `src/components/` | Navigation, contact dialog, four system stages, and interactive verifier |
-| `src/gate.js` | Sample invoice-date revisions, fixed inputs, expected outputs, and deterministic check |
-| `src/links.js` | Official external destinations and site navigation |
-| `src/styles.css` | Tailwind theme tokens, responsive layouts, interaction states, and reduced motion |
-| `public/art/` | Desktop and phone WebP editions of the plover engraving |
-| `.github/workflows/pages.yml` | Manual build, test, and deployment to the repository's Pages environment |
+| `src/App.jsx` | Page sections, customer evidence, founders, and field note entry |
+| `src/components/` | Responsive navigation, system stages, interactive verifier, and reading dialog |
+| `src/gate.js` | Sample code revisions, fixed inputs, expected outputs, and deterministic check |
+| `src/links.js` | Navigation and the external customer story |
+| `src/styles.css` | Tailwind theme, type scale, responsive layouts, focus indicators, and reduced motion |
+| `src/assets/mark.svg` | Rail Labs monogram with parallel rails at the junction |
+| `public/art/` | Desktop and mobile rail-junction illustrations |
+| `.github/workflows/pages.yml` | Manually dispatched build, tests, and Pages deployment |
 
-The type system pairs self-hosted Public Sans headings with DM Sans text. Shared color tokens define paper, ink, rules, and action states. Lucide supplies functional icons. React manages selection, mobile navigation, and the native contact dialog. Tailwind compiles through Vite. These libraries require no paid accounts or runtime services. Runtime and font notices ship in `public/licenses/`.
+The site uses self-hosted Public Sans and DM Sans, Lucide icons, and Tailwind's Vite integration. The libraries and fonts require no paid runtime services. Runtime and font notices ship in `public/licenses/`. The field note and invoice verifier are editorial examples. The customer result is reported as a relative change over one quarter. [Fieldguide engineering story](https://www.fieldguide.com/blog/forge)
 
 ## Verify the visitor path
 
-1. Open the site at desktop, tablet, and phone widths. Check heading readability, art framing, and the mobile menu. Use Tab to follow navigation and Escape to close the menu.
+1. Open the site at desktop, tablet, and phone widths. Check the wordmark, rail artwork, first action, and mobile menu. Use Tab to navigate and Escape to close the menu.
 2. Choose **Explore the system**. Select each stage and check its description, example inputs, and output.
-3. In the invoice example, run the initial change. Both dates must fail. Choose the revised change and rerun. Both dates must pass, including the input that crosses into a new UTC year. Switching revisions clears the previous outcome.
-4. Check the customer story, essay, founders, and careers links. The claims come from public reporting. The invoice scenario is illustrative.
-5. Open **Talk to the team**. Check the email draft destination, copy the address, and close with Escape. Focus returns to the opening button. The visitor's email app handles sending.
-6. With reduced motion enabled, repeat section navigation and stage selection. All content and controls should work with animation disabled.
+3. Choose **Try demo**. Run the initial change. Both sample dates must fail. Select the revised change and rerun. Both must pass, including the timestamp that crosses into a new UTC year. Switching revisions clears the result.
+4. Open the customer story. Under **Writing**, open the field note. Check Escape and close-button focus return, then follow the note's link to the interactive example.
+5. Repeat navigation and stage selection with reduced motion enabled. Text, controls, and artwork must fit at narrow widths without horizontal scrolling.
 
-## Publish and recover
+## Release verification
 
-The private ChatGPT Site uses the static build declared in `.openai/hosting.json`. GitHub Pages also hosts this project under the account’s inherited domain. The custom domain currently serves the project over HTTP and has a certificate mismatch over HTTPS. Use the private preview for HTTPS review.
+Independent Chromium QA passed 18 interaction checks. The layout fit 13 viewport widths from 280 to 1920 px. An automated accessibility scan found zero violations across 11 page and dialog states. The lead checked the final railway artwork in the production build at 320, 390, 768, 1024, and 1440 px. The two unit tests cover the failing and passing date revisions.
 
-Source pushes and releases are separate operations. With GitHub Pages set to GitHub Actions, release the current main branch using:
+## Release and recovery
+
+The private ChatGPT Site publishes the static build declared in `.openai/hosting.json`. For this host, package the selected source revision and matching `dist/` with the Sites workflow, then verify the deployed version. The private link requires the owner's ChatGPT account.
+
+GitHub Pages also hosts the repository build under the account's inherited domain. The domain currently serves HTTP and presents a mismatched certificate over HTTPS. Use the private preview for HTTPS review.
+
+A source push and a Pages deployment are separate operations. To publish the current main branch:
 
 ```sh
 gh workflow run pages.yml --ref main
 gh run list --workflow pages.yml --limit 1
 ```
 
-Watch the returned run with `gh run watch RUN_ID --exit-status`, then exercise the visitor path on the preview URL. For a rollback, revert the release changes on main and dispatch the workflow again. The preview uses repository-relative asset URLs and asks search engines to skip indexing.
-
-## Sources and credits
-
-- Company, founders, YC backing, customers, and the one-quarter Fieldguide result. [YC profile](https://www.ycombinator.com/companies/plover-labs)
-- System stages, brand marks, official email, and writing. [Plover Labs](https://ploverlabs.ai/) · [Earned autonomy](https://ploverlabs.ai/writing/earned-autonomy) · [Contact](https://ploverlabs.ai/contact)
-- Customer account of engineering work at Fieldguide. [Fieldguide Forge](https://www.fieldguide.com/blog/forge)
-- The hero adapts Robert Havell's 1834 *Kildeer Plover*, after John James Audubon, with teal ink, a trailing flock, and coastal contours. The National Gallery of Art scan is CC0. The essay cover is an original drawing of airflow. [Engraving and license](https://commons.wikimedia.org/wiki/File:Robert_Havell_after_John_James_Audubon,_Kildeer_Plover,_1834,_NGA_32363.jpg)
+Watch the run using `gh run watch RUN_ID --exit-status`. Check the exact deployed revision and exercise the visitor path on the released build. To roll back, revert the release changes on main and publish that revision again. Asset URLs are relative to the project path.
