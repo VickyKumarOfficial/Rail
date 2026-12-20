@@ -23,7 +23,7 @@ npm run preview
 
 ## Developer handoff
 
-The lead owns the design and release. The artwork teammate created the two invoice proofs. A separate verifier tests the built site. This iteration removes the small captions above section and example headings. The first task was to distinguish those captions from necessary values and roles. Visitors can read the payment retry, log redaction and human review examples by scrolling. Enquiry services are deferred by request. The shared rules are in [AGENTS.md](AGENTS.md).
+The lead owns the design and release. The artwork teammate created the two invoice proofs. A separate verifier tests the built site. The hero demonstrates a review comment reaching the invoice check. Its entrance begins with only the source dot. The moving dot draws the dotted path and becomes its endpoint before the ticket opens. Visitors can read the payment retry, log redaction and human review examples by scrolling. Enquiry services are deferred by request. The shared rules are in [AGENTS.md](AGENTS.md).
 
 | Location | Purpose |
 | --- | --- |
@@ -47,7 +47,8 @@ The site uses self-hosted Instrument Serif for display and Instrument Sans for r
 2. Scroll through System. Each stage includes its explanation and concrete invoice example. Use cases shows two attempts with one charge and redaction of an email address in a log. The case study names Fieldguide’s internal platform, the total pull request metric and its timeframe.
 3. Continue to the date check. The table must show two expected values and the outputs of both revisions. The original passes zero of two cases. The correction passes both, including the UTC year boundary. Both implementations appear directly below.
 4. Read the field note and compare its two captioned photographs inline. Read both decision examples in Human review. Test the header and footer section links, the Fieldguide report, and mobile menu navigation with keyboard and touch.
-5. Repeat with reduced motion and at narrow widths. No part of the demonstration should require a button, hover, timer, disclosure, tab switch, or horizontal swipe.
+5. Reload the root URL to see the hero entrance. Check the source dot alone, the moving dot with its emerging trail, then the ticket opening at the endpoint. On a phone, follow the connector down into the ticket. Scrolling should not replay it. With reduced motion the full example appears immediately.
+6. Repeat with reduced motion and at narrow widths. No part of the demonstration should require a button, hover, timer, disclosure, tab switch, or horizontal swipe.
 
 ## Release verification
 

@@ -6,7 +6,7 @@ export default function ReviewExample() {
     <figcaption className="review-comment">
       <blockquote id="review-rule">“Write invoice dates as <span className="whitespace-nowrap">year-month-day.”</span></blockquote>
     </figcaption>
-    <div className="review-connector" aria-hidden="true"/>
+    <div className="review-connector" aria-hidden="true"><span className="review-pulse"/></div>
     <div className="review-sheet">
       <h2><GitPullRequest size={18} aria-hidden="true"/>Invoice date check</h2>
       <dl>{checkedRevisions.map(({ label, results, passed }) => {
