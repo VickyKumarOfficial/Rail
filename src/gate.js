@@ -22,3 +22,9 @@ export function runGate(revision) {
     return { timestamp, expected, actual, passed: expected === actual }
   })
 }
+
+export const checkedRevisions = revisions.map(revision => {
+  const results = runGate(revision)
+  const passedCount = results.filter(result => result.passed).length
+  return { ...revision, results, passedCount, passed: passedCount === results.length }
+})

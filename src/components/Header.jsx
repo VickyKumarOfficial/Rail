@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Play, Menu, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { sections } from '../links.js'
 import mark from '../assets/mark.svg'
 
@@ -43,13 +43,10 @@ export default function Header() {
       <nav aria-label="Primary" className="desktop-nav">
         {sections.map(([label, href]) => <a href={href} key={href}>{label}</a>)}
       </nav>
-      <div className="flex items-center gap-3">
-        <a className="button nav-demo" href="#verifier" onClick={() => setOpen(false)}>Try demo <Play size={13} fill="currentColor" /></a>
-        <button className="menu-toggle" ref={toggle} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}
-          aria-controls="mobile-nav" onClick={() => setOpen(!open)}>
-          {open ? <X /> : <Menu />}
-        </button>
-      </div>
+      <button className="menu-toggle" ref={toggle} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}
+        aria-controls="mobile-nav" onClick={() => setOpen(!open)}>
+        {open ? <X /> : <Menu />}
+      </button>
     </div>
     <nav id="mobile-nav" aria-label="Mobile" hidden={!open}>
       {sections.map(([label, href]) => <a href={href} key={href} onClick={() => setOpen(false)}>{label}<span aria-hidden="true">↘</span></a>)}

@@ -1,33 +1,30 @@
-import { CircleCheck, CircleX } from 'lucide-react'
-import { revisions, runGate } from '../gate.js'
+import { CircleCheck, CircleX, MessageSquare } from 'lucide-react'
+import { checkedRevisions } from '../gate.js'
 
-const images = ['invoice-proof-review.webp', 'invoice-proof-cleared.webp']
+const photos = ['invoice-proof-review.webp', 'invoice-proof-cleared.webp']
 
-export default function ExportProof({ version, onSelect }) {
-  return <figure className="export-proof" aria-label="Invoice export example">
-    <div className="proof-plate" aria-hidden="true">
-      {images.map((file, i) => <img key={file} src={import.meta.env.BASE_URL + 'art/' + file}
-        alt="" fetchPriority={i === 0 ? 'high' : 'low'} className={version === i ? 'visible-proof' : ''} />)}
-    </div>
-    <figcaption className="proof-caption">
-      <p>Invoice dates must follow <strong>year-month-day</strong> order.</p>
-      <fieldset className="proof-revisions">
-        <legend className="sr-only">Inspect an invoice revision</legend>
-        {revisions.map((revision, i) => {
-          const results = runGate(revision)
-          const passed = results.every(result => result.passed)
-          const Icon = passed ? CircleCheck : CircleX
-          return <label key={revision.label}>
-            <input className="sr-only" type="radio" name="export-revision" checked={i === version} onChange={() => onSelect(i)} />
-            <span className="proof-option">
-              <span className="sr-only">{revision.label} revision. </span>
-              <span className="proof-status"><Icon size={15} aria-hidden="true" className={passed ? 'proof-passed' : 'proof-held'} />
-                {passed ? 'Fix passes' : 'Change blocked'}</span>
-              <code>{results[0].actual}</code>
-            </span>
-          </label>
-        })}
-      </fieldset>
+export default function ExportProof() {
+  return <figure className="export-proof" aria-labelledby="invoice-rule">
+    <figcaption className="proof-rule">
+      <span><MessageSquare size={15} aria-hidden="true"/>Example code review</span>
+      <p id="invoice-rule">“Write invoice dates as year-month-day.”</p>
     </figcaption>
+    <div className="proof-pair">
+      {checkedRevisions.map(({label, results, passed}, i) => {
+        const Icon = passed ? CircleCheck : CircleX
+        return <figure className="proof-item" key={label}>
+          <div className="proof-plate">
+            <img src={import.meta.env.BASE_URL + 'art/' + photos[i]} width="1536" height="1200" fetchPriority={i === 0 ? 'high' : 'auto'}
+              alt={passed ? 'The corrected date under the loupe matches the invoice rule.' : 'The loupe reveals the original date, marked in red.'} />
+          </div>
+          <figcaption className="proof-outcome">
+            <span>{passed ? 'After the fix' : 'AI’s first change'}</span>
+            <code>{results[0].actual}</code>
+            <strong className={passed ? 'proof-passed' : 'proof-held'}><Icon size={15} aria-hidden="true"/>
+              {passed ? 'Ready to merge' : 'Merge blocked'}</strong>
+          </figcaption>
+        </figure>
+      })}
+    </div>
   </figure>
 }
