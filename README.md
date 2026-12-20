@@ -33,22 +33,23 @@ The lead owns the frontend, integration, and release. Separate visible teammates
 | `src/links.js` | Navigation and the external customer story |
 | `src/styles.css` | Tailwind theme, type scale, responsive layouts, focus indicators, and reduced motion |
 | `src/assets/mark.svg` | Rail Labs monogram with parallel rails at the junction |
-| `public/art/` | Desktop and mobile rail-junction illustrations |
+| `src/components/RailScene.jsx` | Interactive train, semaphore, and merge-check readout |
+| `public/art/` | Rail-junction illustrations and projected carriage poses |
 | `.github/workflows/pages.yml` | Manually dispatched build, tests, and Pages deployment |
 
 The site uses self-hosted Public Sans and DM Sans, Lucide icons, and Tailwind's Vite integration. The libraries and fonts require no paid runtime services. Runtime and font notices ship in `public/licenses/`. The field note and invoice verifier are editorial examples. The customer result is reported as a relative change over one quarter. [Fieldguide engineering story](https://www.fieldguide.com/blog/forge)
 
 ## Verify the visitor path
 
-1. Open the site at desktop, tablet, and phone widths. Check the wordmark, rail artwork, first action, and mobile menu. Use Tab to navigate and Escape to close the menu.
-2. Choose **Explore the system**. Select each stage and check its description, example inputs, and output.
+1. In the hero, choose **Test gate**. The train should stop at the signal and show the date mismatch. Choose **Apply fix**. Both sample dates should pass, the signal should clear, and the train should continue. **Replay** starts a new run. Check the same sequence with reduced motion, then test the mobile menu using Tab and Escape.
+2. Choose **Explore the system**. Hover over each stage or Tab through the four buttons. Its description opens and the worked example updates. Move the pointer away or press Escape to collapse the description. The example stays visible for reading. On touchscreens, tap a stage to open it and tap again to collapse it.
 3. Choose **Try demo**. Run the initial change. Both sample dates must fail. Select the revised change and rerun. Both must pass, including the timestamp that crosses into a new UTC year. Switching revisions clears the result.
-4. Open the customer story. Under **Writing**, open the field note. Check Escape and close-button focus return, then follow the note's link to the interactive example.
+4. Check that the customer story and field note links have plain text at rest and an underline on hover. Open the field note, check Escape and close-button focus return, then follow the note's link to the interactive example.
 5. Repeat navigation and stage selection with reduced motion enabled. Text, controls, and artwork must fit at narrow widths without horizontal scrolling.
 
 ## Release verification
 
-Independent Chromium QA passed 18 interaction checks. The layout fit 13 viewport widths from 280 to 1920 px. An automated accessibility scan found zero violations across 11 page and dialog states. The lead checked the final railway artwork in the production build at 320, 390, 768, 1024, and 1440 px. The two unit tests cover the failing and passing date revisions.
+Independent Chromium QA verified the production build at 14 viewport widths from 280 to 1920 px. The train stayed inside the illustration at every size. Desktop, touch, and reduced-motion runs covered the signal, correction, and replay sequence. All 57 mouse checks and 15 stage-boundary checks passed. Keyboard navigation, touch toggling, hover underlines, the field note, and the original verifier also passed. An axe scan reported zero automated violations across 11 states. Both date-check unit tests passed.
 
 ## Release and recovery
 

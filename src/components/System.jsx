@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowDown, Braces, Check, ChevronRight, CircleCheck, CornerDownRight, FileCode2, GitMerge, GitPullRequest, History, Layers, MessageSquare, RotateCw, ScanLine } from 'lucide-react'
 
 const stages = [
@@ -11,7 +11,48 @@ const rowIcons = [GitPullRequest, MessageSquare, History]
 
 export default function System() {
   const [index, select] = useState(0)
+  const [interaction, setInteraction] = useState(null)
+  const list = useRef(null)
+  const pointerType = useRef(null)
   const current = stages[index]
+
+  function showStage(i, input) {
+    select(i)
+    setInteraction(input)
+  }
+
+  // A shrinking row can move a boundary under a stationary cursor. Only
+  // actual pointer movement should change the user's hover selection.
+  useEffect(() => {
+    if (interaction !== 'hover') return
+    function moveOutside(event) {
+      if (event.pointerType === 'mouse' && !list.current?.contains(event.target)) setInteraction(null)
+    }
+    function exitWindow(event) {
+      if (!event.relatedTarget) setInteraction(null)
+    }
+    function dismiss() { setInteraction(null) }
+    document.addEventListener('pointermove', moveOutside, { passive: true })
+    document.addEventListener('pointerout', exitWindow)
+    window.addEventListener('blur', dismiss)
+    window.addEventListener('wheel', dismiss, { passive: true })
+    return () => {
+      document.removeEventListener('pointermove', moveOutside)
+      document.removeEventListener('pointerout', exitWindow)
+      window.removeEventListener('blur', dismiss)
+      window.removeEventListener('wheel', dismiss)
+    }
+  }, [interaction])
+
+  function activateStage(event, i) {
+    if (event.detail > 0 && pointerType.current === 'mouse') {
+      showStage(i, 'hover')
+      return
+    }
+    select(i)
+    setInteraction(i === index && interaction ? null : 'disclosure')
+  }
+
   return <section id="system" className="section frame">
     <div className="section-kicker"><span />The system</div>
     <div className="section-intro">
@@ -19,13 +60,22 @@ export default function System() {
       <p>Rail Labs learns what your engineers look for in review and builds those checks into the path to merge.</p>
     </div>
     <div className="system-grid">
-      <div className="stage-list" aria-label="Explore system stages">
-        {stages.map(({ name, icon: Icon, description }, i) =>
-          <button key={name} aria-controls="stage-preview" aria-pressed={index === i}
-            onClick={() => select(i)} className={'stage-button ' + (i === index ? 'selected' : '')}>
+      <div ref={list} className="stage-list" role="group" aria-label="Explore system stages"
+        onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setInteraction(null) }}
+        onKeyDown={event => { if (event.key === 'Escape') setInteraction(null) }}>
+        {stages.map(({ name, icon: Icon, description }, i) => {
+          const open = interaction !== null && i === index
+          return <button key={name} className="stage-button" aria-controls={`stage-description-${i} stage-preview`} aria-expanded={open}
+            onPointerMove={event => { if (event.pointerType === 'mouse' && (!open || interaction !== 'hover')) showStage(i, 'hover') }}
+            onPointerDown={event => { pointerType.current = event.pointerType }}
+            onFocus={event => { if (event.currentTarget.matches(':focus-visible')) showStage(i, 'disclosure') }}
+            onClick={event => activateStage(event, i)}>
             <span className="stage-top"><Icon size={21} strokeWidth={1.6} /><span>{name}</span><ChevronRight size={18} className="stage-chevron" /></span>
-            {i === index && <span className="stage-description">{description}</span>}
-          </button>)}
+            <span className="stage-reveal" id={`stage-description-${i}`} aria-hidden={!open}>
+              <span className="stage-clip"><span className="stage-description">{description}</span></span>
+            </span>
+          </button>
+        })}
       </div>
       <div className="system-preview" id="stage-preview" aria-live="polite" aria-atomic="true">
         <div className="panel-top"><span className="inline-flex items-center gap-2"><FileCode2 size={14} /> Worked example</span><span>{index + 1} / 4</span></div>

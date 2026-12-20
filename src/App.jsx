@@ -4,6 +4,7 @@ import Header, { Brand } from './components/Header.jsx'
 import EssayDialog from './components/EssayDialog.jsx'
 import System from './components/System.jsx'
 import GateDemo from './components/GateDemo.jsx'
+import RailScene from './components/RailScene.jsx'
 import { links, sections } from './links.js'
 import envoy from './assets/envoy.svg'
 import fieldguide from './assets/fieldguide.svg'
@@ -12,21 +13,18 @@ import airflow from './assets/airflow.webp'
 function Hero() {
   return <>
     <section className="hero" aria-labelledby="hero-title">
-      <picture className="hero-art">
-        <source media="(max-width: 640px)" srcSet={import.meta.env.BASE_URL + 'art/rail-junction-mobile.webp'} />
-        <img src={import.meta.env.BASE_URL + 'art/rail-junction.webp'} alt="" fetchPriority="high" />
-      </picture>
       <div className="frame hero-frame">
         <div className="hero-copy">
           <div className="product-line"><span aria-hidden="true"/>Deterministic merge checks</div>
           <h1 id="hero-title">Agent code,<br/>clear to merge.</h1>
-          <p>Rail Labs turns your team’s review decisions into automated merge checks, so coding agents can ship changes on their own.</p>
+          <p>Rail Labs turns your team’s code reviews into guardrails for coding agents. Changes move forward only when their checks pass.</p>
           <div className="hero-actions">
             <a className="button button-primary" href="#verifier">Try the verifier <ArrowRight size={17}/></a>
             <a className="hero-secondary" href="#system">Explore the system <ArrowDown size={15}/></a>
           </div>
         </div>
       </div>
+      <RailScene/>
     </section>
     <section className="customer-strip" aria-label="Production customers">
       <div className="frame strip-row">
