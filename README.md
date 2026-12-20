@@ -28,7 +28,7 @@ The lead owns the design and release. The artwork teammate created the two invoi
 | Location | Purpose |
 | --- | --- |
 | `src/App.jsx` | Page sections, Fieldguide case study, founders, and field note entry |
-| `src/components/` | Responsive navigation, inline system stages, invoice proof, and executable code comparison |
+| `src/components/` | Brand header, inline system stages, invoice proof, and executable code comparison |
 | `src/components/UseCases.jsx`, `HumanReview.jsx` | Illustrated billing and privacy rules and a comparison of code checks with team decisions |
 | `src/gate.js` | Sample code revisions, fixed inputs, expected outputs, and deterministic check |
 | `src/links.js` | Navigation and the Fieldguide report |
@@ -46,7 +46,7 @@ The site uses self-hosted Instrument Serif for display and Instrument Sans for r
 1. Open the home page at desktop and phone widths. Read the review comment and compare its two outcomes without selecting anything. Confirm the requested date format and merge verdicts are visible.
 2. Scroll through System. Each stage includes its explanation and concrete invoice example. Use cases shows two attempts with one charge and redaction of an email address in a log. The case study names Fieldguide’s internal platform, the total pull request metric and its timeframe.
 3. Continue to the date check. The table must show two expected values and the outputs of both revisions. The original passes zero of two cases. The correction passes both, including the UTC year boundary. Both implementations appear directly below.
-4. Read the field note and compare its two captioned photographs inline. Read both decision examples in Human review. Test the header and footer section links, the Fieldguide report, and mobile menu navigation with keyboard and touch.
+4. Read the field note and compare its two captioned photographs inline. Read both decision examples in Human review. Check that the header shows only the Rail Labs home link on desktop and phone. Test the footer section links and Fieldguide report with keyboard and touch.
 5. Reload the root URL to see the hero entrance. Check the source dot alone, the moving dot with its emerging trail, then the ticket opening at the endpoint. On a phone, follow the connector down into the ticket. Scrolling should not replay it. With reduced motion the full example appears immediately.
 6. Repeat with reduced motion and at narrow widths. No part of the demonstration should require a button, hover, timer, disclosure, tab switch, or horizontal swipe.
 

@@ -1,6 +1,3 @@
-import { useEffect, useRef, useState } from 'react'
-import { Menu, X } from 'lucide-react'
-import { sections } from '../links.js'
 import mark from '../assets/mark.svg'
 
 export function Brand() {
@@ -8,48 +5,7 @@ export function Brand() {
 }
 
 export default function Header() {
-  const [open, setOpen] = useState(false)
-  const toggle = useRef(null)
-  const header = useRef(null)
-
-  useEffect(() => {
-    if (!open) return
-    function escape(event) {
-      if (event.key === 'Escape') {
-        setOpen(false)
-        toggle.current?.focus()
-      }
-    }
-    function outside(event) {
-      if (!header.current?.contains(event.target)) setOpen(false)
-    }
-    const wide = window.matchMedia('(min-width: 801px)')
-    const onResize = () => { if (wide.matches) setOpen(false) }
-    wide.addEventListener('change', onResize)
-    document.addEventListener('keydown', escape)
-    document.addEventListener('pointerdown', outside)
-    return () => {
-      wide.removeEventListener('change', onResize)
-      document.removeEventListener('keydown', escape)
-      document.removeEventListener('pointerdown', outside)
-    }
-  }, [open])
-
-  return <header className="site-header" ref={header} onBlur={e => {
-    if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false)
-  }}>
-    <div className="frame nav-row">
-      <Brand />
-      <nav aria-label="Primary" className="desktop-nav">
-        {sections.map(([label, href]) => <a href={href} key={href}>{label}</a>)}
-      </nav>
-      <button className="menu-toggle" ref={toggle} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}
-        aria-controls="mobile-nav" onClick={() => setOpen(!open)}>
-        {open ? <X /> : <Menu />}
-      </button>
-    </div>
-    <nav id="mobile-nav" aria-label="Mobile" hidden={!open}>
-      {sections.map(([label, href]) => <a href={href} key={href} onClick={() => setOpen(false)}>{label}<span aria-hidden="true">↘</span></a>)}
-    </nav>
+  return <header className="site-header">
+    <div className="frame nav-row"><Brand/></div>
   </header>
 }

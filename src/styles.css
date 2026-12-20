@@ -40,14 +40,11 @@ h2 { font-size: clamp(45px, 5vw, 79px); line-height: 1.02; letter-spacing: -.025
 .nav-row { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
 .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 25px; font-weight: 670; letter-spacing: -.065em; white-space: nowrap; }
 .brand img { width: 30px; height: 30px; }
-.desktop-nav, .footer-main nav { display: flex; align-items: center; gap: clamp(20px, 2.7vw, 46px); }
-.desktop-nav a, .site-footer a:not(.brand) { font-size: 14px; font-weight: 560; }
+.footer-main nav { display: flex; align-items: center; gap: clamp(20px, 2.7vw, 46px); }
+.site-footer a:not(.brand) { font-size: 14px; font-weight: 560; }
 @media (any-hover: hover) {
   a:hover { text-decoration: underline; text-underline-offset: 5px; }
 }
-.menu-toggle { display: none; align-items: center; justify-content: center; width: 42px; height: 42px; border: var(--line); border-radius: 50%; }
-#mobile-nav { padding: 0 var(--gutter) 20px; }
-#mobile-nav a { padding: 13px 0; display: flex; align-items: center; justify-content: space-between; }
 .hero { padding-block: clamp(38px, 4.5vw, 75px) 0; }
 .hero-intro { display: grid; grid-template-columns: 1.35fr 1fr; gap: 7%; align-items: end; margin-bottom: clamp(28px, 3.5vw, 54px); }
 h1 { font-size: clamp(66px, 7.65vw, 123px); line-height: .92; letter-spacing: -.035em; }
@@ -159,15 +156,11 @@ h1 { font-size: clamp(66px, 7.65vw, 123px); line-height: .92; letter-spacing: -.
 .site-footer .footer-bottom a { font-size: 12px; }
 @media (max-width: 1000px) {
   .demo-layout { gap: 5%; }
-  .desktop-nav { gap: 14px; }
-  .desktop-nav a { white-space: nowrap; }
 }
 @media (min-width: 641px) and (max-width: 900px) {
   .demo-layout { grid-template-columns: 1fr; gap: 25px; }
 }
 @media (max-width: 800px) {
-  .desktop-nav { display: none; }
-  .menu-toggle { display: inline-flex; }
   .nav-row { height: 65px; }
   .demo-layout, .result-spread, .writing-grid { gap: 5%; }
 }
@@ -197,8 +190,6 @@ h1 { font-size: clamp(66px, 7.65vw, 123px); line-height: .92; letter-spacing: -.
   .nav-row { height: 62px; gap: 12px; }
   .brand { font-size: 22px; gap: 8px; }
   .brand img { width: 25px; height: 25px; }
-  .menu-toggle { width: 37px; height: 37px; }
-  .menu-toggle svg { width: 19px; }
   .system-section, .demo-layout, .result-spread, .writing-grid, .company-grid { grid-template-columns: 1fr; gap: 29px; }
   .case-pair, .decision-layout { grid-template-columns: 1fr; gap: 25px; }
   .decision-layout h2 { max-width: none; }
