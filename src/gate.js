@@ -5,12 +5,12 @@ export const fixtures = [
 
 export const revisions = [
   {
-    label: 'Initial change',
+    label: 'Original',
     code: "return date.toLocaleDateString('en-US', {\n    timeZone: 'UTC'\n  });",
     format: date => date.toLocaleDateString('en-US', { timeZone: 'UTC' }),
   },
   {
-    label: 'Revised change',
+    label: 'Corrected',
     code: "return date.toISOString().slice(0, 10);",
     format: date => date.toISOString().slice(0, 10),
   },

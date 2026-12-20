@@ -1,42 +1,46 @@
-import { useState } from 'react'
-import { Check, CircleCheck, CircleX, Code2, GitPullRequest, Play, X } from 'lucide-react'
+import { Check, CircleCheck, CircleX, GitPullRequest, X } from 'lucide-react'
 import { revisions, runGate } from '../gate.js'
 
-function GateRun({ version }) {
-  const [results, setResults] = useState(null)
-  const passed = results?.every(result => result.passed)
-
-  return <>
-    <div className="run-line">
-      <button className="run-button" onClick={() => setResults(runGate(revisions[version]))}><Play size={13} fill="currentColor"/>Run check</button>
-      <span>UTC date format</span>
-    </div>
-    <div className={'run-result ' + (results ? (passed ? 'pass' : 'fail') : '')} aria-live="polite" aria-atomic="true">
-      {results ? <>
-        <strong>{passed ? <CircleCheck size={16}/> : <CircleX size={16}/>} {passed ? 'Gate passed' : 'Merge blocked'}</strong>
-        <ul>{results.map(r => <li key={r.timestamp}>{r.passed ? <Check size={13}/> : <X size={13}/>}<span>Expected {r.expected} · Got {r.actual}</span></li>)}</ul>
-      </> : <p>Ready to check two sample dates.</p>}
-    </div>
-  </>
-}
-
 export default function GateDemo({ version, onSelect }) {
-  return <section className="demo-section" id="verifier">
+  const revision = revisions[version]
+  const results = runGate(revision)
+  const passedCount = results.filter(result => result.passed).length
+  const passed = passedCount === results.length
+  const Status = passed ? CircleCheck : CircleX
+
+  return <section className="demo-section" id="verifier" aria-labelledby="demo-heading">
     <div className="frame demo-layout">
       <div className="demo-intro">
-        <div className="section-kicker"><span/>Interactive example</div>
-        <h2>Put a merge gate<br/>to the test.</h2>
-        <p>An agent changes how invoice dates are written. Run the check, then try the revised code to see which change can ship.</p>
+        <div className="section-kicker"><span/>Working example</div>
+        <h2 id="demo-heading">Inside the<br/>date check.</h2>
+        <p>Each export must match its expected date, even when converting to UTC moves an invoice into the next year.</p>
       </div>
       <div className="terminal">
-        <div className="terminal-header"><div className="flex items-center gap-2"><GitPullRequest size={16}/>Invoice export</div><span>Sample pull request</span></div>
-        <div className="terminal-body">
+        <div className="terminal-header">
+          <div className="flex items-center gap-2"><GitPullRequest size={16} aria-hidden="true"/>Invoice export</div>
           <div className="switcher" role="group" aria-label="Code revision">
-            {revisions.map(({label}, i) => <button key={label} aria-pressed={i === version} onClick={() => onSelect(i)}>{label}</button>)}
+            {revisions.map(({label}, i) => <button key={label} type="button" aria-pressed={i === version} onClick={() => onSelect(i)}>{label}</button>)}
           </div>
-          <div className="filename"><Code2 size={15}/>formatInvoiceDate.js</div>
-          <pre><code><span className="syntax-keyword">function</span> <span className="syntax-name">formatInvoiceDate</span>(date) {'{'}{'\n  '}{revisions[version].code}{'\n}'}</code></pre>
-          <GateRun key={version} version={version} />
+        </div>
+        <div className="terminal-body">
+          <table className="check-table">
+            <caption className="sr-only">Date checks for the {revision.label.toLowerCase()} revision</caption>
+            <thead><tr><th scope="col">Expected date</th><th scope="col">Exported date</th></tr></thead>
+            <tbody>{results.map(result => {
+              const Icon = result.passed ? Check : X
+              return <tr key={result.timestamp}>
+                <td>{result.expected}</td>
+                <td><span className={result.passed ? 'check-pass' : 'check-fail'}><Icon size={14} aria-hidden="true"/>{result.actual}<span className="sr-only">{result.passed ? ', passed' : ', failed'}</span></span></td>
+              </tr>
+            })}</tbody>
+          </table>
+          <p className={'check-decision ' + (passed ? 'check-pass' : 'check-fail')} role="status" aria-atomic="true">
+            <Status size={16} aria-hidden="true"/>{passedCount} of {results.length} dates passed. {passed ? 'Ready to merge.' : 'Merge blocked.'}
+          </p>
+          <details className="check-source">
+            <summary>View formatting code</summary>
+            <pre><code><span className="syntax-keyword">function</span> <span className="syntax-name">formatInvoiceDate</span>(date) {'{'}{'\n  '}{revision.code}{'\n}'}</code></pre>
+          </details>
         </div>
       </div>
     </div>

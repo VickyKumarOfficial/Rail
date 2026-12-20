@@ -15,12 +15,10 @@ function Hero({ version, onSelect }) {
     <section className="hero" aria-labelledby="hero-title">
       <div className="frame hero-frame">
         <div className="hero-copy">
-          <div className="product-line"><span aria-hidden="true"/>Merge verification</div>
-          <h1 id="hero-title">Your rules for<br/>agent code.</h1>
-          <p>Rail Labs turns your team’s code review decisions into checks that every agent change must pass before merge.</p>
+          <h1 id="hero-title">Check AI code<br/>before it ships.</h1>
+          <p>Rail Labs turns code review comments into automatic checks. When an AI’s change breaks a team rule, the check blocks it until it’s fixed.</p>
           <div className="hero-actions">
-            <a className="button button-primary" href="#verifier">Try the verifier <ArrowRight size={17}/></a>
-            <a className="hero-secondary" href="#system">Explore the system <ArrowDown size={15}/></a>
+            <a className="hero-secondary" href="#system"><ArrowDown size={17} aria-hidden="true"/>How it works</a>
           </div>
         </div>
         <ExportProof version={version} onSelect={onSelect} />
@@ -37,23 +35,14 @@ function Hero({ version, onSelect }) {
 }
 
 function Results() {
-  return <section className="results-section section frame" id="results">
-    <div className="section-kicker"><span/>Customer results</div>
-    <div className="result-spread">
+  return <section className="results-section" id="results" aria-labelledby="results-heading">
+    <div className="frame result-spread">
+      <h2 id="results-heading"><span className="result-metric">3×</span> <span>as many code changes<br/>merged per engineer.</span></h2>
       <div className="result-text">
         <img src={fieldguide} alt="Fieldguide" width="136" height="25"/>
-        <h2>More code shipped.<br/>Same team.</h2>
-        <p>At Fieldguide, merged pull requests per engineer tripled in one quarter. Headcount and pull request size stayed the same.</p>
+        <p>Fieldguide reported this increase over one quarter. Team size and change size stayed the same.</p>
         <a className="text-link" href={links.customer}>Read Fieldguide’s story <ArrowUpRight size={16}/></a>
       </div>
-      <figure className="result-figure" aria-label="Merged pull requests per engineer tripled over one quarter.">
-        <figcaption>Pull requests per engineer</figcaption>
-        <div className="bar-rows">
-          <div className="bar-row"><div><span>Baseline</span><strong>1×</strong></div><div className="bar before"/></div>
-          <div className="bar-row"><div><span>End of quarter</span><strong>3×</strong></div><div className="bar after"/></div>
-        </div>
-        <p>Fieldguide · One quarter</p>
-      </figure>
     </div>
   </section>
 }
@@ -65,7 +54,7 @@ function Writing({ onRead }) {
       <div className="writing-copy">
         <div className="section-kicker"><span/>From the lab</div>
         <h2>Which checks belong<br/>at merge?</h2>
-        <p>A familiar review comment can become a permanent check. The hard part is deciding exactly what that check should prove.</p>
+        <p>Automate a rule when the team can name the expected result and give an example that would fail.</p>
         <button className="text-link" onClick={onRead}>Read the field note <ArrowRight size={16}/></button>
       </div>
     </div>
@@ -104,16 +93,10 @@ export default function App() {
     <main id="main">
       <Hero version={version} onSelect={setVersion}/>
       <System/>
-      <GateDemo version={version} onSelect={setVersion}/>
       <Results/>
+      <GateDemo version={version} onSelect={setVersion}/>
       <Writing onRead={onRead}/>
       <Company/>
-      <section className="closing-band">
-        <div className="frame closing-row">
-          <h2>See what clears<br/>the merge gate.</h2>
-          <a className="button button-light" href="#verifier">Run the example <ArrowRight size={17}/></a>
-        </div>
-      </section>
     </main>
     <footer className="frame site-footer">
       <div className="footer-main"><Brand/><nav aria-label="Footer">{sections.map(([label, href]) => <a href={href} key={href}>{label}</a>)}</nav></div>

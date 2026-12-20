@@ -1,6 +1,6 @@
 # Rail Labs
 
-A responsive React and Tailwind frontend for Rail Labs. Engineering teams can explore how code reviews become merge checks, run both revisions of a sample pull request, and read a field note on selecting checks.
+A responsive React and Tailwind frontend for Rail Labs. Scrolling the homepage explains how a review comment becomes a check for AI-written code. An invoice example shows a blocked change beside its passing fix.
 
 [Private HTTPS preview](https://rail-labs.smrutiparhi81.chatgpt.site)
 
@@ -23,7 +23,7 @@ npm run preview
 
 ## Developer handoff
 
-The lead owns the frontend, integration, and release. Separate visible teammates own brand artwork and independent verification. The first task was to check the product's engineering workflow and public case study. The main visitor task is to distinguish a change the gate blocks from one it clears. The browser example makes that distinction measurable with two fixed test inputs. Enquiry services are deferred by request. The shared rules are in [AGENTS.md](AGENTS.md).
+The lead owns the scroll-only reading path and release. The artwork teammate created the two invoice proofs. A separate verifier tests the built site. The first task in this iteration was to locate explanations hidden behind buttons or hover. The acceptance check is to read the rule, both outcomes, all four steps, and the customer result using vertical scrolling alone. Enquiry services are deferred by request. The shared rules are in [AGENTS.md](AGENTS.md).
 
 | Location | Purpose |
 | --- | --- |
@@ -33,7 +33,7 @@ The lead owns the frontend, integration, and release. Separate visible teammates
 | `src/links.js` | Navigation and the external customer story |
 | `src/styles.css` | Tailwind theme, type scale, responsive layouts, focus indicators, and reduced motion |
 | `src/assets/mark.svg` | Rail Labs monogram with parallel rails at the junction |
-| `src/components/ExportProof.jsx` | Invoice proof comparison and the result of checking the selected code revision |
+| `src/components/ExportProof.jsx` | Two always-visible invoice outcomes and optional controls for inspecting the proof |
 | `public/art/` | Original and corrected invoice proofs viewed through a printer's loupe |
 | `.github/workflows/pages.yml` | Manually dispatched build, tests, and Pages deployment |
 
@@ -41,15 +41,15 @@ The site uses self-hosted Public Sans and DM Sans, Lucide icons, and Tailwind's 
 
 ## Verify the visitor path
 
-1. Read the initial hero proof. The original export should show `3/8/2026`, the expected value `2026-03-08`, and **Merge blocked**. Choose **Corrected** to see the revised proof and **Ready to merge**. Tab to the revision controls and switch with the arrow keys. Follow **Try the verifier** and check that it shows the selected revision.
-2. Choose **Explore the system**. Hover over each stage or Tab through the four buttons. Its description opens and the worked example updates. Move the pointer away or press Escape to collapse the description. The example stays visible for reading. On touchscreens, tap a stage to open it and tap again to collapse it.
-3. In the verifier, select **Initial change** and run the check. Both sample dates must fail. Select **Revised change** and rerun. Both must pass, including the timestamp that crosses into a new UTC year. Switching revisions clears the previous run and updates the hero proof.
-4. Check that the customer story and field note links have plain text at rest and an underline on hover. Open the field note, check Escape and close-button focus return, then follow the note's link to the interactive example.
-5. Repeat navigation and stage selection with reduced motion enabled. Text, controls, and artwork must fit at narrow widths without horizontal scrolling.
+1. Open the homepage in a fresh tab. Scroll without selecting, hovering, or waiting. Read the team rule, the blocked `3/8/2026` export, and the passing `2026-03-08` fix. Both captions stay on screen together.
+2. Continue through System. All four stage summaries appear at rest. Hover or focus a stage to expand its supporting detail and update the invoice example. Moving away or pressing Escape collapses it. On a touchscreen, tap the same stage twice to open and close it.
+3. Read the Fieldguide result, including its per-engineer measure and one-quarter timeframe. The technical example follows. The original revision should already show two failed cases, including a UTC year boundary.
+4. Select **Corrected** in the technical example. Both cases must pass immediately. Expand **View formatting code** to inspect the implementation. The hero and verifier share the same selected revision. Switching back to the original proof must show the two failed cases again.
+5. Repeat with keyboard, touch and reduced motion. Check hover-only link underlines, mobile menu navigation, and field note focus on open and close. All essential copy must fit without horizontal scrolling.
 
 ## Release verification
 
-The artwork teammate modeled and rendered the two 1536 × 1200 WebPs (231 KiB combined). The lead connected them to the verifier and checked the production visitor path. Independent Chromium QA passed at eight widths from 280 to 1920 px with mouse and touch emulation. The artwork and selectors stayed in place when switching revisions. Keyboard navigation, shared revision selection, stale-result clearing, System hover, text links, and the field note passed. An axe scan reported zero automated violations across 11 states. Both date-check unit tests passed.
+Independent scroll-only checks passed at 280, 390, and 1440 px. Readers could see both invoice decisions together, all four stage summaries, the customer metric, and the executed date checks without activating a control. The lead tested the reading path and optional revision controls at seven widths from 280 to 1440 px. Both unit tests passed, and the production build succeeded.
 
 ## Release and recovery
 
