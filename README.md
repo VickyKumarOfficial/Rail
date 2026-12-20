@@ -33,23 +33,23 @@ The lead owns the frontend, integration, and release. Separate visible teammates
 | `src/links.js` | Navigation and the external customer story |
 | `src/styles.css` | Tailwind theme, type scale, responsive layouts, focus indicators, and reduced motion |
 | `src/assets/mark.svg` | Rail Labs monogram with parallel rails at the junction |
-| `src/components/RailScene.jsx` | Interactive train, semaphore, and merge-check readout |
-| `public/art/` | Rail-junction illustrations and projected carriage poses |
+| `src/components/ExportProof.jsx` | Invoice proof comparison and the result of checking the selected code revision |
+| `public/art/` | Original and corrected invoice proofs viewed through a printer's loupe |
 | `.github/workflows/pages.yml` | Manually dispatched build, tests, and Pages deployment |
 
 The site uses self-hosted Public Sans and DM Sans, Lucide icons, and Tailwind's Vite integration. The libraries and fonts require no paid runtime services. Runtime and font notices ship in `public/licenses/`. The field note and invoice verifier are editorial examples. The customer result is reported as a relative change over one quarter. [Fieldguide engineering story](https://www.fieldguide.com/blog/forge)
 
 ## Verify the visitor path
 
-1. In the hero, choose **Test gate**. The train should stop at the signal and show the date mismatch. Choose **Apply fix**. Both sample dates should pass, the signal should clear, and the train should continue. **Replay** starts a new run. Check the same sequence with reduced motion, then test the mobile menu using Tab and Escape.
+1. Read the initial hero proof. The original export should show `3/8/2026`, the expected value `2026-03-08`, and **Merge blocked**. Choose **Corrected** to see the revised proof and **Ready to merge**. Tab to the revision controls and switch with the arrow keys. Follow **Try the verifier** and check that it shows the selected revision.
 2. Choose **Explore the system**. Hover over each stage or Tab through the four buttons. Its description opens and the worked example updates. Move the pointer away or press Escape to collapse the description. The example stays visible for reading. On touchscreens, tap a stage to open it and tap again to collapse it.
-3. Choose **Try demo**. Run the initial change. Both sample dates must fail. Select the revised change and rerun. Both must pass, including the timestamp that crosses into a new UTC year. Switching revisions clears the result.
+3. In the verifier, select **Initial change** and run the check. Both sample dates must fail. Select **Revised change** and rerun. Both must pass, including the timestamp that crosses into a new UTC year. Switching revisions clears the previous run and updates the hero proof.
 4. Check that the customer story and field note links have plain text at rest and an underline on hover. Open the field note, check Escape and close-button focus return, then follow the note's link to the interactive example.
 5. Repeat navigation and stage selection with reduced motion enabled. Text, controls, and artwork must fit at narrow widths without horizontal scrolling.
 
 ## Release verification
 
-Independent Chromium QA verified the production build at 14 viewport widths from 280 to 1920 px. The train stayed inside the illustration at every size. Desktop, touch, and reduced-motion runs covered the signal, correction, and replay sequence. All 57 mouse checks and 15 stage-boundary checks passed. Keyboard navigation, touch toggling, hover underlines, the field note, and the original verifier also passed. An axe scan reported zero automated violations across 11 states. Both date-check unit tests passed.
+The artwork teammate modeled and rendered the two 1536 × 1200 WebPs (231 KiB combined). The lead connected them to the verifier and checked the production visitor path. Independent Chromium QA passed at eight widths from 280 to 1920 px with mouse and touch emulation. The artwork and selectors stayed in place when switching revisions. Keyboard navigation, shared revision selection, stale-result clearing, System hover, text links, and the field note passed. An axe scan reported zero automated violations across 11 states. Both date-check unit tests passed.
 
 ## Release and recovery
 

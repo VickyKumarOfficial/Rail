@@ -4,27 +4,27 @@ import Header, { Brand } from './components/Header.jsx'
 import EssayDialog from './components/EssayDialog.jsx'
 import System from './components/System.jsx'
 import GateDemo from './components/GateDemo.jsx'
-import RailScene from './components/RailScene.jsx'
+import ExportProof from './components/ExportProof.jsx'
 import { links, sections } from './links.js'
 import envoy from './assets/envoy.svg'
 import fieldguide from './assets/fieldguide.svg'
 import airflow from './assets/airflow.webp'
 
-function Hero() {
+function Hero({ version, onSelect }) {
   return <>
     <section className="hero" aria-labelledby="hero-title">
       <div className="frame hero-frame">
         <div className="hero-copy">
-          <div className="product-line"><span aria-hidden="true"/>Deterministic merge checks</div>
-          <h1 id="hero-title">Agent code,<br/>clear to merge.</h1>
-          <p>Rail Labs turns your team’s code reviews into guardrails for coding agents. Changes move forward only when their checks pass.</p>
+          <div className="product-line"><span aria-hidden="true"/>Merge verification</div>
+          <h1 id="hero-title">Your rules for<br/>agent code.</h1>
+          <p>Rail Labs turns your team’s code review decisions into checks that every agent change must pass before merge.</p>
           <div className="hero-actions">
             <a className="button button-primary" href="#verifier">Try the verifier <ArrowRight size={17}/></a>
             <a className="hero-secondary" href="#system">Explore the system <ArrowDown size={15}/></a>
           </div>
         </div>
+        <ExportProof version={version} onSelect={onSelect} />
       </div>
-      <RailScene/>
     </section>
     <section className="customer-strip" aria-label="Production customers">
       <div className="frame strip-row">
@@ -88,6 +88,7 @@ function Company() {
 
 export default function App() {
   const [essayOpen, setEssayOpen] = useState(false)
+  const [version, setVersion] = useState(0)
   const opener = useRef(null)
   function onRead(event) {
     opener.current = event.currentTarget
@@ -101,9 +102,9 @@ export default function App() {
     <a className="skip-link" href="#main">Skip to content</a>
     <Header/>
     <main id="main">
-      <Hero/>
+      <Hero version={version} onSelect={setVersion}/>
       <System/>
-      <GateDemo/>
+      <GateDemo version={version} onSelect={setVersion}/>
       <Results/>
       <Writing onRead={onRead}/>
       <Company/>
