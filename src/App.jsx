@@ -11,7 +11,7 @@ function Hero() {
   return <section className="hero frame" aria-labelledby="hero-title">
     <div className="hero-intro">
       <h1 id="hero-title">Hold AI code to<br/>your standards.</h1>
-      <p>Rail Labs turns code review comments into tests. When AI repeats a mistake, the test blocks the change.</p>
+      <p>Rail Labs turns review comments into tests that catch repeat mistakes in AI code.</p>
     </div>
     <ReviewExample/>
   </section>
@@ -20,10 +20,10 @@ function Hero() {
 function Results() {
   return <section className="results-section" id="results" aria-labelledby="results-heading">
     <div className="frame result-spread">
-      <h2 id="results-heading"><span className="result-metric">3×</span> <span>as many code changes<br/>merged per engineer.</span></h2>
+      <h2 id="results-heading"><span className="result-metric">40%</span> <span>more pull requests<br/>merged at Fieldguide.</span></h2>
       <div className="result-text">
         <img src={fieldguide} alt="Fieldguide" width="136" height="25"/>
-        <p>Fieldguide reported this increase over one quarter. Team size and change size stayed the same.</p>
+        <p>Fieldguide observed this increase during the first quarter of Forge, its internal coding platform.</p>
         <a className="text-link" href={links.customer}>Read Fieldguide’s story <ArrowUpRight size={16}/></a>
       </div>
     </div>
@@ -36,8 +36,7 @@ function Writing() {
       <div className="writing-copy">
         <div className="section-kicker"><span/>From the lab</div>
         <h2>Which checks belong<br/>at merge?</h2>
-        <p>Check a promise your software makes. An invoice importer needs the same date format every time, whichever method the AI uses to produce it.</p>
-        <p>Test an awkward case, such as midnight on New Year’s Eve. If the team wants to change the format itself, that decision goes back to a person.</p>
+        <p>Check the date the importer receives, even at midnight on New Year’s Eve. Your team decides when the format changes.</p>
       </div>
       <ExportProof/>
     </div>
@@ -49,7 +48,7 @@ function Company() {
     <div>
       <div className="section-kicker"><span/>Company</div>
       <h2>Inside Rail Labs.</h2>
-      <p className="company-summary">We’re a San Francisco team building systems that let coding agents take on real engineering work.</p>
+      <p className="company-summary">Our San Francisco team builds checks for AI-written code.</p>
     </div>
     <div className="founders">
       <div className="founder"><span>Co-founder & CEO</span><h3>Edward Ahn</h3><p>Previously researched AI agents at Apple and reinforcement learning at Carnegie Mellon.</p></div>

@@ -7,7 +7,7 @@ export default function GateDemo() {
       <div className="demo-intro">
         <div className="section-kicker"><span/>Working example</div>
         <h2 id="demo-heading">Inside the<br/>date check.</h2>
-        <p>The check runs both versions against the same invoices. The second date crosses into a new year in UTC.</p>
+        <p>Both versions format the same dates. The second falls on January 1 in UTC.</p>
       </div>
       <div className="terminal">
         <div className="terminal-header"><FileCode2 size={16} aria-hidden="true"/>Invoice export</div>

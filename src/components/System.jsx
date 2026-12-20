@@ -4,10 +4,10 @@ import { checkedRevisions } from '../gate.js'
 const [initial, corrected] = checkedRevisions
 const target = initial.results[0].expected
 const stages = [
-  { name: 'Context', icon: MessageSquare, action: 'A reviewer spots a risk.', example: '“Our billing importer needs dates in year-month-day order.”' },
+  { name: 'Context', icon: MessageSquare, action: 'A reviewer spots a risk.', example: '“Our importer expects year-month-day.”' },
   { name: 'Constraints', icon: Braces, action: 'Rail Labs saves a test.', example: `For March 8, 2026, the export must read ${target}.` },
-  { name: 'Gate', icon: GitMerge, action: 'The test catches the mistake.', example: `The AI writes ${initial.results[0].actual}. The change is held for correction.` },
-  { name: 'Loop', icon: RotateCw, action: 'The fix clears the check.', example: `The revised code writes ${corrected.results[0].actual}. The same test runs on future changes.` },
+  { name: 'Gate', icon: GitMerge, action: 'The test blocks the change.', example: `The AI exports ${initial.results[0].actual}.` },
+  { name: 'Loop', icon: RotateCw, action: 'The fix passes.', example: `${corrected.results[0].actual} matches. The test runs on future changes.` },
 ]
 
 export default function System() {

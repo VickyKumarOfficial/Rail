@@ -23,14 +23,14 @@ npm run preview
 
 ## Developer handoff
 
-The lead owns the design and release. The artwork teammate created the two invoice proofs. A separate verifier tests the built site. The first task was to replace the hero and its customer banner. Acceptance requires a legible rule and both outcomes on entry or by scrolling, consistent display and reading typography, and customer evidence in the case study. Enquiry services are deferred by request. The shared rules are in [AGENTS.md](AGENTS.md).
+The lead owns the design and release. The artwork teammate created the two invoice proofs. A separate verifier tests the built site. The first task in this copy edit was to find repeated explanations. The shorter page must still explain the rule, mistake and correction by scrolling and accurately attribute the case study. Enquiry services are deferred by request. The shared rules are in [AGENTS.md](AGENTS.md).
 
 | Location | Purpose |
 | --- | --- |
-| `src/App.jsx` | Page sections, customer evidence, founders, and field note entry |
+| `src/App.jsx` | Page sections, Fieldguide case study, founders, and field note entry |
 | `src/components/` | Responsive navigation, inline system stages, invoice proof, and executable code comparison |
 | `src/gate.js` | Sample code revisions, fixed inputs, expected outputs, and deterministic check |
-| `src/links.js` | Navigation and the external customer story |
+| `src/links.js` | Navigation and the Fieldguide report |
 | `src/styles.css` | Tailwind theme, type scale, responsive layouts, focus indicators, and reduced motion |
 | `src/assets/mark.svg` | Rail Labs monogram with parallel rails at the junction |
 | `src/components/ReviewExample.jsx` | Hero review comment, measured outputs and merge verdicts |
@@ -38,19 +38,23 @@ The lead owns the design and release. The artwork teammate created the two invoi
 | `public/art/` | Original and corrected invoice proofs viewed through a printer's loupe |
 | `.github/workflows/pages.yml` | Manually dispatched build, tests, and Pages deployment |
 
-The site uses self-hosted Instrument Serif for display and Instrument Sans for reading, Lucide icons, and Tailwind's Vite integration. The libraries and fonts require no paid runtime services. Runtime and font notices ship in `public/licenses/`. The field note and invoice verifier are editorial examples. The customer result is reported as a relative change over one quarter. [Fieldguide engineering story](https://www.fieldguide.com/blog/forge)
+The site uses self-hosted Instrument Serif for display and Instrument Sans for reading, Lucide icons, and Tailwind's Vite integration. The libraries and fonts require no paid runtime services. Runtime and font notices ship in `public/licenses/`. The field note and invoice verifier are editorial examples. Fieldguide observed a 40% increase in total merged pull requests during Forge’s first quarter. This corrects the previous per-engineer figure. [Fieldguide engineering story](https://www.fieldguide.com/blog/forge)
 
 ## Verify the visitor path
 
 1. Open the home page at desktop and phone widths. Read the review comment and compare its two outcomes without selecting anything. Confirm the requested date format and merge verdicts are visible.
-2. Scroll through System. Each stage includes its explanation and concrete invoice example. The customer result gives the per-engineer metric and timeframe.
+2. Scroll through System. Each stage includes its explanation and concrete invoice example. The case study names Fieldguide’s internal platform, the total pull request metric and its timeframe.
 3. Continue to the date check. The table must show two expected values and the outputs of both revisions. The original passes zero of two cases. The correction passes both, including the UTC year boundary. Both implementations appear directly below.
-4. Read the field note and compare its two captioned photographs inline. Test the header and footer section links, the external customer story, and mobile menu navigation with keyboard and touch.
+4. Read the field note and compare its two captioned photographs inline. Test the header and footer section links, the Fieldguide report, and mobile menu navigation with keyboard and touch.
 5. Repeat with reduced motion and at narrow widths. No part of the demonstration should require a button, hover, timer, disclosure, tab switch, or horizontal swipe.
 
 ## Release verification
 
-The lead checked the production reading path at ten widths from 280 to 1440 px. Both self-hosted typefaces loaded. The new hero showed the rule and both merge verdicts. The displayed date values, pass counts and code agreed with the tested revisions. Both unit tests and the production build passed.
+The latest copy edit shortened the hero, system examples, verifier introduction, field note and company summary. Rendered main content went from 338 words to 273. Both unit tests and the production build passed. The lead checked the scroll-only reading path at ten widths from 280 to 1440 px.
+
+Both self-hosted typefaces loaded. The hero showed the rule and both merge verdicts. The displayed dates, pass counts and code agreed with the tested revisions.
+
+The independent verifier checked the corrected Fieldguide wording and layout at five widths. Selecting Results in the navigation reaches the section. A fresh Chromium visit directly to `/#results` can land at the hero. This navigation issue remains open.
 
 Independent Chromium checks covered 14 widths from 280 to 1920 px. The review comment and both verdicts fit the first view at 390×844 and 1440×900. At 280×653 the final verdict took a short scroll. Keyboard navigation, mobile focus return and section links passed. Axe found zero automated violations across ten page and menu states.
 
