@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, BookOpen } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight } from 'lucide-react'
 import Header, { Brand } from './components/Header.jsx'
 import ContactDialog from './components/ContactDialog.jsx'
 import System from './components/System.jsx'
@@ -63,7 +63,7 @@ function Results() {
 function Writing() {
   return <section id="writing" className="writing-section">
     <div className="frame writing-grid">
-      <div className="essay-art" aria-hidden="true"><img src={airflow} alt="" loading="lazy"/><span className="cover-label"><BookOpen size={16}/>Plover Labs</span></div>
+      <div className="essay-art" aria-hidden="true"><img src={airflow} alt="" loading="lazy"/></div>
       <div className="writing-copy">
         <div className="section-kicker"><span/>From the lab</div>
         <h2>Earned autonomy.</h2>

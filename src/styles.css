@@ -147,7 +147,6 @@ h1 { margin-block: 27px 24px; font-size: clamp(70px, 6.45vw, 109px); font-weight
 .writing-grid { display: grid; grid-template-columns: 1.12fr 1fr; gap: 8%; align-items: center; }
 .essay-art { position: relative; border-radius: 9px; overflow: hidden; }
 .essay-art img { width: 100%; aspect-ratio: 1.66; object-fit: cover; }
-.cover-label { position: absolute; bottom: 20px; left: 22px; color: #4e3328; display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 630; }
 .company-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9%; align-items: start; }
 .founders { border-top: var(--line); }
 .founder { display: block; padding: 24px 0; border-bottom: var(--line); }
@@ -175,7 +174,7 @@ h1 { margin-block: 27px 24px; font-size: clamp(70px, 6.45vw, 109px); font-weight
 .email-address { display: inline-block; text-decoration: underline; text-underline-offset: 4px; font-size: 20px; margin-block: 20px 25px; }
 .copy-message { min-height: 20px; font-size: 13px; margin-top: 12px; }
 @media (min-width: 641px) and (max-width: 1200px) {
-  .hero-art img { object-fit: contain; object-position: right center; mask-image: linear-gradient(to right, transparent 45%, black 58%); }
+  .hero-art img { object-fit: contain; object-position: right bottom; mask-image: linear-gradient(to right, transparent 45%, black 58%); }
 }
 @media (min-width: 641px) and (max-width: 800px) {
   .hero-copy > p { max-width: 32ch; }
@@ -258,6 +257,8 @@ h1 { margin-block: 27px 24px; font-size: clamp(70px, 6.45vw, 109px); font-weight
 @media (max-width: 350px) {
   :root { --gutter: 15px; }
   .brand { font-size: 20px; }
+  .nav-contact svg { display: none; }
+  .nav-row > .flex { gap: 8px; }
   .hero-secondary { font-size: 12px; }
   .hero-actions { gap: 12px; }
   .run-result li { align-items: start; }

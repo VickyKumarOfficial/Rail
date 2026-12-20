@@ -20,8 +20,8 @@ export default function System() {
     </div>
     <div className="system-grid">
       <div className="stage-list" aria-label="Explore system stages">
-        {stages.map(({ name, icon: Icon, headline, description }, i) =>
-          <button key={name} aria-label={name + ': ' + headline} aria-controls="stage-preview" aria-pressed={index === i}
+        {stages.map(({ name, icon: Icon, description }, i) =>
+          <button key={name} aria-controls="stage-preview" aria-pressed={index === i}
             onClick={() => select(i)} className={'stage-button ' + (i === index ? 'selected' : '')}>
             <span className="stage-top"><Icon size={21} strokeWidth={1.6} /><span>{name}</span><ChevronRight size={18} className="stage-chevron" /></span>
             {i === index && <span className="stage-description">{description}</span>}

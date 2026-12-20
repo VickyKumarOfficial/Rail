@@ -2,7 +2,7 @@
 
 An independent frontend concept for Plover Labs. Enterprise engineering teams can explore how code reviews become merge checks, try a sample pull request, read the Fieldguide result, and contact Plover through its published email address.
 
-[Website preview](https://vickykumarofficial.github.io/Rail/)
+[Private HTTPS preview](https://plover-labs-flight-preview.smrutiparhi81.chatgpt.site)
 
 ## Run locally
 
@@ -23,7 +23,7 @@ npm run preview
 
 ## Scope and handoff
 
-The first task was to verify the company, audience, product claims, and contact route against Plover's public records. Sarvam's product demonstrations and Niera's direct navigation informed the layout. The build covers the public frontend, a browser-only example, independent review, and a project preview on GitHub Pages.
+The first task was to verify the company, audience, product claims, and contact route against Plover's public records. Sarvam's product demonstrations and Niera's direct navigation informed the layout. The build covers the public frontend, a browser-only example, independent review, and hosted project previews.
 
 The expected benefit is that a visitor can understand what Plover checks and see the outcome before contacting the team. Verify this by following the visitor path below. No conversion or revenue uplift has been measured.
 
@@ -41,7 +41,7 @@ The lead owns implementation and release. The Flight artwork session produced bo
 | `public/art/` | Desktop and phone WebP editions of the plover engraving |
 | `.github/workflows/pages.yml` | Manual build, test, and deployment to the repository's Pages environment |
 
-The type system pairs self-hosted Public Sans headings with DM Sans text. Shared color tokens define paper, ink, rules, and action states. Lucide supplies functional icons. React manages selection, mobile navigation, and the native contact dialog. Tailwind compiles through Vite. These libraries require no paid accounts or runtime services. Font licenses ship in `public/licenses/`. Package licenses are included in the dependency distributions.
+The type system pairs self-hosted Public Sans headings with DM Sans text. Shared color tokens define paper, ink, rules, and action states. Lucide supplies functional icons. React manages selection, mobile navigation, and the native contact dialog. Tailwind compiles through Vite. These libraries require no paid accounts or runtime services. Runtime and font notices ship in `public/licenses/`.
 
 ## Verify the visitor path
 
@@ -53,6 +53,8 @@ The type system pairs self-hosted Public Sans headings with DM Sans text. Shared
 6. With reduced motion enabled, repeat section navigation and stage selection. All content and controls should work with animation disabled.
 
 ## Publish and recover
+
+The private ChatGPT Site uses the static build declared in `.openai/hosting.json`. GitHub Pages also hosts this project under the account’s inherited domain. The custom domain currently serves the project over HTTP and has a certificate mismatch over HTTPS. Use the private preview for HTTPS review.
 
 Source pushes and releases are separate operations. With GitHub Pages set to GitHub Actions, release the current main branch using:
 
