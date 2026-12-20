@@ -1,9 +1,12 @@
 import { ArrowUp, ArrowUpRight } from 'lucide-react'
+import { useEffect } from 'react'
 import Header, { Brand } from './components/Header.jsx'
 import System from './components/System.jsx'
 import GateDemo from './components/GateDemo.jsx'
 import ExportProof from './components/ExportProof.jsx'
 import ReviewExample from './components/ReviewExample.jsx'
+import UseCases from './components/UseCases.jsx'
+import HumanReview from './components/HumanReview.jsx'
 import { links, sections } from './links.js'
 import fieldguide from './assets/fieldguide.svg'
 
@@ -36,7 +39,7 @@ function Writing() {
       <div className="writing-copy">
         <div className="section-kicker"><span/>From the lab</div>
         <h2>Which checks belong<br/>at merge?</h2>
-        <p>Check the date the importer receives, even at midnight on New Year’s Eve. Your team decides when the format changes.</p>
+        <p>Check the date the importer receives, even at midnight on New Year’s Eve.</p>
       </div>
       <ExportProof/>
     </div>
@@ -58,15 +61,22 @@ function Company() {
 }
 
 export default function App() {
+  useEffect(() => {
+    const section = document.getElementById(window.location.hash.slice(1))
+    section?.scrollIntoView({ behavior: 'instant' })
+  }, [])
+
   return <div id="top">
     <a className="skip-link" href="#main">Skip to content</a>
     <Header/>
     <main id="main">
       <Hero/>
       <System/>
+      <UseCases/>
       <Results/>
       <GateDemo/>
       <Writing/>
+      <HumanReview/>
       <Company/>
     </main>
     <footer className="frame site-footer">
